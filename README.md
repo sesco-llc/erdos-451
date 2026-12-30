@@ -1,7 +1,5 @@
 # Prime avoidance in consecutive integers
 
-This branch prepares the formalization for the Palomar Registry. The [verification guide](VERIFICATION.md) records which checks have been completed on this version.
-
 [Erdős problem #451](https://www.erdosproblems.com/451) asks for estimates of $`n_k`$, the least integer $`n \gt 2k`$ for which no prime $`k \lt p \lt 2k`$ divides $`\prod_{i=1}^{k}(n-i)`$.
 
 We establish a subexponential upper bound for $`n_k`$ and give an explicit quantitative refinement. Together with the [lower bound of Wouter van Doorn and Quanyu Tang](https://doi.org/10.1016/j.jnt.2026.10.006), this places $`n_k`$ strictly between polynomial and exponential growth. For every fixed $`d \gt 0`$ and $`\varepsilon \gt 0`$, all sufficiently large integers $`k`$ satisfy

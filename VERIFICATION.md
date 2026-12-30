@@ -1,6 +1,6 @@
 # Verification of the upper bounds for Erdős problem 451
 
-This branch ports the proofs to a single Lake project on Lean 4.35.0. Both the [Challenge](lean/Challenge.lean) and the [Solution](lean/Solution.lean) compiled. The [axiom audit](verification/reports/axioms.tsv) found only `propext`, `Classical.choice` and `Quot.sound` in all 31 queries. The [signature report](verification/reports/signatures.txt) gives the definitions, comparison targets and two upstream inputs. A separate traversal of the proof terms confirmed dependencies on both arithmetic inputs and all 95 local proof modules.
+The proofs use a single Lake project with Lean 4.35.0. Both the [Challenge](lean/Challenge.lean) and the [Solution](lean/Solution.lean) compiled. The [axiom audit](verification/reports/axioms.tsv) found only `propext`, `Classical.choice` and `Quot.sound` in all 31 queries. The [signature report](verification/reports/signatures.txt) gives the definitions, comparison targets and two upstream inputs. A separate traversal of the proof terms confirmed dependencies on both arithmetic inputs and all 95 local proof modules.
 
 Comparator matched all eleven targets and the Lean kernel accepted the solution. The [replay report](verification/reports/replay.json) records the two export hashes and independent checks. Both con-ron in verified mode and NanoDa accepted the same solution export. The [local registry checks](#palomar-project-layout) passed for all 782 source files and the eleven targets. Palomar evaluates each submission independently.
 
@@ -22,7 +22,7 @@ The [Comparator configuration](lean/comparator.json) lists the eleven targets. H
 
 ## Local checks
 
-Use Git, Python 3.11 or newer and Elan. Start from a clean checkout of the `palomar` branch with the repository root as the current directory. Use fresh output directories on subsequent runs.
+Use Git, Python 3.11 or newer and Elan. Run the commands from the root of a clean checkout. Use fresh output directories on subsequent runs.
 
 ```sh
 python3 -B scripts/check.py
