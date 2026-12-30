@@ -1,6 +1,9 @@
+-- Adapted from openai/math d8a83e95. Import the kernel dimension lemma explicitly.
+-- See verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.ABC.Count.Recipe
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Auxiliary polynomial (first step in wit:target)

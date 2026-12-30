@@ -1,4 +1,8 @@
-import Erdos451.FourierExpansion
+module
+
+public import Erdos451.FourierExpansion
+
+@[expose] public section
 
 /-!
 # Explicit Fourier constants with a variable width and exponent

@@ -1,4 +1,8 @@
-import Erdos451.FourierExpansion
+module
+
+public import Erdos451.FourierExpansion
+
+@[expose] public section
 
 /-!
 # Fix all parameters before the prime set is chosen

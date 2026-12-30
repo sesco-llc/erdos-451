@@ -1,4 +1,8 @@
-import Rates451.LocalProduct
+module
+
+public import Rates451.LocalProduct
+
+@[expose] public section
 
 /-!
 # Summing products over the large labels

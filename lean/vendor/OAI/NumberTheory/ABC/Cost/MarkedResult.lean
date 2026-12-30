@@ -1,3 +1,5 @@
+-- Modified from openai/math d8a83e95 for the larger alternative set in the one-target argument.
+-- See verification/upstream/adaptations.patch and verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.ABC.Cost.MarkedSpec
@@ -226,7 +228,7 @@ lemma size_bound (ht : d.Tall (threshold σ)) (i : Fin σ.N)
     (m : ℕ) (hm : 1 ≤ m) (hm' : m ≤ σ.mstar) :
     16 + 8 * log (Nat.card (Fin m × (Fin m → d.X))) ≤ σ.zeta * d.h i := by
   have : NeZero m := ⟨(show 0 < m from hm).ne'⟩
-  have hn : (1 : ℝ) ≤ 2 * σ.n := by
+  have hn : (2 : ℝ) ≤ 2 * σ.n := by
     have : (1 : ℝ) ≤ σ.n := by exact_mod_cast σ.hn
     linarith
   let R := log (card d.Row) + log (card d.Col) + log (card d.D)
@@ -239,10 +241,11 @@ lemma size_bound (ht : d.Tall (threshold σ)) (i : Fin σ.N)
     have hmns := mul_le_mul_of_nonneg_left d.size_minus (Nat.cast_nonneg (α := ℝ) σ.n)
     have hpls := mul_le_mul_of_nonneg_left d.size_plus (Nat.cast_nonneg (α := ℝ) σ.n)
     have halt := Real.log_le_log (Nat.cast_pos.mpr Fintype.card_pos) d.halt
+    rw [Real.log_mul (lt_trans zero_lt_one σ.S_gt_one).ne' (Nat.cast_pos.mpr Fintype.card_pos).ne'] at halt
     have hdim := mul_le_mul_of_nonneg_right hn (add_nonneg
       (Real.log_natCast_nonneg (card d.Row)) (Real.log_natCast_nonneg (card d.Col)))
     unfold intercept R
-    linear_combination hmns + hpls + halt + hdim
+    linear_combination hmns + hpls + halt + hdim + Real.log_natCast_nonneg (card d.Col)
   rw [Nat.card_eq_fintype_card, log_card_prod, log_card_fun, Fintype.card_fin]
   have hint : 0 ≤ intercept σ := by
     have := σ.B_pos

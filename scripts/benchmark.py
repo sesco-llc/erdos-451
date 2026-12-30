@@ -33,10 +33,12 @@ def make_api() -> str:
     return (
         copyright
         + """-- Adapted from FormalConjectures/ErdosProblems/451.lean at 645714704043bd505251d91ef40daa5b544821a5.
--- Only the elementary prefix is used. Imports and attributes target Mathlib v4.34.1.
+-- Only the elementary prefix is used. Imports and attributes target Mathlib v4.35.0.
+module
+
 """
-        + IMPORTS
-        + "\n"
+        + IMPORTS.replace("import ", "public import ")
+        + "\n@[expose] public section\n\n"
         + rest.strip()
         + "\n\nend Erdos451\n"
     )

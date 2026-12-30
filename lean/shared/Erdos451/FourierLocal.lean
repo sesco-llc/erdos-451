@@ -1,4 +1,8 @@
-import Erdos451.FourierPhase
+module
+
+public import Erdos451.FourierPhase
+
+@[expose] public section
 
 /-!
 # Choice of interval widths and shift

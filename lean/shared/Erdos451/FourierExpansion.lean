@@ -1,4 +1,8 @@
-import Erdos451.FourierClasses
+module
+
+public import Erdos451.FourierClasses
+
+@[expose] public section
 
 /-!
 # Consecutive averages of the phases

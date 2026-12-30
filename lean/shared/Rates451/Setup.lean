@@ -1,5 +1,9 @@
-import Rates451.Constants
-import Rates451.Window
+module
+
+public import Rates451.Constants
+public import Rates451.Window
+
+@[expose] public section
 
 /-!
 # Parameters for the prime avoidance problem

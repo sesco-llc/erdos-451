@@ -1,3 +1,5 @@
+-- Adapted from openai/math d8a83e95. Use the Mathlib 4.35 logarithm identity directly.
+-- See verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
@@ -59,7 +61,7 @@ lemma valToReal_strictMono : StrictMono v.valToReal :=
 private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
-  simp [WithZero.exp]
+  rw [WithZero.log_exp]
 
 @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
 

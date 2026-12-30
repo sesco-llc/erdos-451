@@ -2,13 +2,8 @@ name: Lean verification
 on:
   workflow_dispatch:
     inputs:
-      project:
-        description: Select one isolated Lean graph
-        type: choice
-        required: true
-        options: [base, refined]
       independent:
-        description: Also build external checkers and replay exports
+        description: Build the external checkers and replay both exports
         type: boolean
         default: false
 permissions:
@@ -21,13 +16,12 @@ jobs:
     runs-on: ubuntu-24.04
     timeout-minutes: 340
     env:
-      PROJECT: ${{ inputs.project }}
       LEAN_NUM_THREADS: '2'
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
         with:
           persist-credentials: false
-      - name: Check inputs
+      - name: Validate sources and comparison statements
         run: python3 -B scripts/check.py
       - name: Install pinned Elan
         run: |
@@ -40,23 +34,17 @@ jobs:
       - name: Prepare dependencies
         run: |
           elan toolchain install "$(cat lean/lean-toolchain)"
-          python3 -B scripts/cache.py --projects "$PROJECT"
-          df -h .
-      - name: Compile Lean with warnings as errors
-        run: python3 -B scripts/build.py build/proofs --jobs 1 --projects "$PROJECT"
-      - name: Check axioms and public types
+          python3 -B scripts/cache.py
+      - name: Build both sides separately
+        working-directory: lean
+        run: lake build Challenge Solution
+      - name: Check axioms, types and proof dependencies
         run: |
-          python3 -B scripts/audit.py build/proofs build/reports --projects "$PROJECT"
-          cat "build/reports/$PROJECT.txt"
-          diff -u "verification/reports/$PROJECT.txt" "build/reports/$PROJECT.txt"
-          diff -u "verification/reports/$PROJECT.tsv" "build/reports/$PROJECT.tsv"
+          python3 -B scripts/audit.py build/reports
+          diff -u verification/reports/axioms.tsv build/reports/axioms.tsv
+          diff -u verification/reports/signatures.txt build/reports/signatures.txt
       - name: Independent checking
         if: inputs.independent
         run: |
           bash scripts/checkers.sh build/tools
-          case "$PROJECT" in
-            base) cases=(base original) ;;
-            refined) cases=(refined) ;;
-            *) exit 2 ;;
-          esac
-          python3 -B scripts/external.py build/tools build/proofs build/external --cases "${cases[@]}"
+          python3 -B scripts/external.py build/tools build/external

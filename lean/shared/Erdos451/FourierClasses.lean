@@ -1,4 +1,8 @@
-import Erdos451.FourierWords
+module
+
+public import Erdos451.FourierWords
+
+@[expose] public section
 
 /-!
 # The bounded-cluster estimate applies to differences within each class

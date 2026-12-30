@@ -1,3 +1,5 @@
+-- Adapted from openai/math d8a83e95. The original card bound implies the enlarged bound
+-- because the row type is nonempty. See verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.SharedFactors
@@ -148,7 +150,10 @@ private theorem bound (hT₀ : 0 < T₀) (hρ : 0 < ρ) (hle : ρ ≤ 1)
     Alt := β
     first := base
     another := exists_ne _
-    halt := halt
+    halt := by
+      letI : Nonempty (F.Row T J) := ⟨⟨base, 0⟩⟩
+      exact halt.trans (le_mul_of_one_le_right ((Nat.cast_nonneg _).trans halt)
+        (by exact_mod_cast (Fintype.card_pos (α := F.Row T J))))
     h i := T * H i
     h_pos := Th
     h_sep i j hij := by

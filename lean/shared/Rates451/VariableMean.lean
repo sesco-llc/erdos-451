@@ -1,4 +1,8 @@
-import Rates451.Bill
+module
+
+public import Rates451.Bill
+
+@[expose] public section
 
 /-!
 # Repeated interval averaging for short simultaneous hits

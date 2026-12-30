@@ -1,0 +1,258 @@
+diff --git a/OAI/NumberTheory/ABC/Cost/MarkedResult.lean b/OAI/NumberTheory/ABC/Cost/MarkedResult.lean
+index bd26278..25e906b 100644
+--- a/OAI/NumberTheory/ABC/Cost/MarkedResult.lean
++++ b/OAI/NumberTheory/ABC/Cost/MarkedResult.lean
+@@ -1,3 +1,5 @@
++-- Modified from openai/math d8a83e95 for the larger alternative set in the one-target argument.
++-- See verification/upstream/adaptations.patch and verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.ABC.Cost.MarkedSpec
+@@ -226,7 +228,7 @@ lemma size_bound (ht : d.Tall (threshold σ)) (i : Fin σ.N)
+     (m : ℕ) (hm : 1 ≤ m) (hm' : m ≤ σ.mstar) :
+     16 + 8 * log (Nat.card (Fin m × (Fin m → d.X))) ≤ σ.zeta * d.h i := by
+   have : NeZero m := ⟨(show 0 < m from hm).ne'⟩
+-  have hn : (1 : ℝ) ≤ 2 * σ.n := by
++  have hn : (2 : ℝ) ≤ 2 * σ.n := by
+     have : (1 : ℝ) ≤ σ.n := by exact_mod_cast σ.hn
+     linarith
+   let R := log (card d.Row) + log (card d.Col) + log (card d.D)
+@@ -239,10 +241,11 @@ lemma size_bound (ht : d.Tall (threshold σ)) (i : Fin σ.N)
+     have hmns := mul_le_mul_of_nonneg_left d.size_minus (Nat.cast_nonneg (α := ℝ) σ.n)
+     have hpls := mul_le_mul_of_nonneg_left d.size_plus (Nat.cast_nonneg (α := ℝ) σ.n)
+     have halt := Real.log_le_log (Nat.cast_pos.mpr Fintype.card_pos) d.halt
++    rw [Real.log_mul (lt_trans zero_lt_one σ.S_gt_one).ne' (Nat.cast_pos.mpr Fintype.card_pos).ne'] at halt
+     have hdim := mul_le_mul_of_nonneg_right hn (add_nonneg
+       (Real.log_natCast_nonneg (card d.Row)) (Real.log_natCast_nonneg (card d.Col)))
+     unfold intercept R
+-    linear_combination hmns + hpls + halt + hdim
++    linear_combination hmns + hpls + halt + hdim + Real.log_natCast_nonneg (card d.Col)
+   rw [Nat.card_eq_fintype_card, log_card_prod, log_card_fun, Fintype.card_fin]
+   have hint : 0 ≤ intercept σ := by
+     have := σ.B_pos
+diff --git a/OAI/NumberTheory/ABC/Count/Main.lean b/OAI/NumberTheory/ABC/Count/Main.lean
+index 8293e5f..ceea754 100644
+--- a/OAI/NumberTheory/ABC/Count/Main.lean
++++ b/OAI/NumberTheory/ABC/Count/Main.lean
+@@ -1,6 +1,9 @@
++-- Adapted from openai/math d8a83e95. Import the kernel dimension lemma explicitly.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.ABC.Count.Recipe
++import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+ /-!
+ # Auxiliary polynomial (first step in wit:target)
+diff --git a/OAI/NumberTheory/ABC/Probes.lean b/OAI/NumberTheory/ABC/Probes.lean
+index 89843a8..4c5e17b 100644
+--- a/OAI/NumberTheory/ABC/Probes.lean
++++ b/OAI/NumberTheory/ABC/Probes.lean
+@@ -1,3 +1,5 @@
++-- Modified from openai/math d8a83e95 for the larger alternative set in the one-target argument.
++-- See verification/upstream/adaptations.patch and verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.ABC.Scale
+@@ -46,7 +48,7 @@ structure LooseProbeData (K : Type) [Field K] [NumberField K] (σ : Scale)
+   /-- Distinguished probe number 1. -/
+   first : Alt
+   another : ∃ l : Alt, l ≠ first
+-  halt : Fintype.card Alt ≤ σ.S
++  halt : Fintype.card Alt ≤ σ.S * Fintype.card Row
+   /-- Scaled heights (`T * H i` in the construction). -/
+   h : Label → ℝ
+   h_pos : ∀ i, 0 < h i
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean b/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
+index 11fb558..85c2c3c 100644
+--- a/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Gauge/Exact.lean
+@@ -1,8 +1,11 @@
++-- Adapted from openai/math d8a83e95. Import the kernel dimension lemma explicitly.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
+ public import OAI.NumberTheory.Transcendence.Arith.Gauge.Operations
+ public import Mathlib.Algebra.Exact.Basic
++import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
+
+ /-!
+ # Cost and exact sequences
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+index 8d2fc3c..0a9372b 100644
+--- a/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Local/Basic.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95 to the Mathlib 4.35 valuation API.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import Mathlib.NumberTheory.Padics.Complex
+@@ -412,8 +414,9 @@ end Padic
+
+ /-- For comparison with Mathlib's valuation normalization. -/
+ theorem cp_norm_eq_valuation (x : ℂ_[p]) : ‖x‖ = ((Valued.v x : NNReal) : ℝ) := by
+-  rw [PadicComplex.norm_eq_norm, Valuation.norm_def, PadicComplex.RankOne.hom_eq_embedding,
+-    Valuation.embedding_restrict]
++  rw [PadicComplex.norm_eq_norm, Valuation.norm_def]
++  exact congrArg (fun r : NNReal => (r : ℝ))
++    (Valuation.embedding_restrict (PadicComplex.valued p).v x)
+
+ /-- Comparison with Mathlib's ring of integers (`𝓞_ℂ_[p]`). -/
+ theorem integers_cp : integers ℂ_[p] = 𝓞_ℂ_[p] := by
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+index 13b300a..3edba0e 100644
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Defs.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95 for the Mathlib 4.35 finite-generation API.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import Mathlib.Topology.Algebra.Group.Units
+@@ -83,11 +85,11 @@ def f : ℕ := v.asIdeal.inertiaDeg ℤ
+ def deg : ℕ := v.e * v.f
+
+ lemma e_pos : 0 < v.e := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := inferInstanceAs (AddGroup.FG (𝓞 K))
+   exact Ideal.ramificationIdx_pos ..
+
+ lemma f_pos : 0 < v.f := by
+-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
++  let : AddMonoid.FG (𝓞 K) := inferInstanceAs (AddGroup.FG (𝓞 K))
+   exact Ideal.inertiaDeg_pos ..
+
+ lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos
+diff --git a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+index dfc2626..7969a51 100644
+--- a/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
++++ b/OAI/NumberTheory/Transcendence/Arith/Place/Value.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95. Use the Mathlib 4.35 logarithm identity directly.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.Transcendence.Arith.Place.Defs
+@@ -59,7 +61,7 @@ lemma valToReal_strictMono : StrictMono v.valToReal :=
+ private lemma toNNReal_exp {b : ℝ≥0} (hb : b ≠ 0) (n : ℤ) :
+     (WithZeroMulInt.toNNReal hb (exp n) : ℝ) = (b : ℝ) ^ n := by
+   rw [WithZeroMulInt.toNNReal_neg_apply _ (by simp), NNReal.coe_zpow]
+-  simp [WithZero.exp]
++  rw [WithZero.log_exp]
+
+ @[simp] lemma valToReal_zero : v.valToReal 0 = 0 := rfl
+
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+index 62f8934..4cb45b1 100644
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/FiniteGeneration.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95 for the Mathlib 4.35 submonoid API.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import Mathlib.GroupTheory.Finiteness
+@@ -28,7 +30,7 @@ def cut (w : M →* Multiplicative ℤ) (P : Submonoid M) : Submonoid M where
+ /-- Gordan's lemma, here with a single inequality. -/
+ theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
+     (cut w P).FG := by
+-  obtain ⟨s, rfl⟩ := hP
++  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
+   -- Use multiplicity vectors on s plus a slot for leftover weight.
+   let G := Multiplicative (Option s → ℕ)
+   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))
+diff --git a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+index 1515a77..d852bc7 100644
+--- a/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
++++ b/OAI/NumberTheory/Transcendence/Schanuel/TensorHeight/Weights.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95 for the Mathlib 4.35 submonoid API.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.Transcendence.Schanuel.TensorHeight.Powers
+@@ -107,7 +109,7 @@ theorem stock [Finite S] {A : Alpha K S} (hf : A.Finite)
+       Submonoid.closure_le.mpr Set.inter_subset_right,
+       c, fun n x hx => g (ofAdd n, x) (words_iff.mp hx)⟩
+     have f := fs.inter_of_left (P.bank b)
+-    exact ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
++    exact Submonoid.isMulFG_iff.mpr ⟨f.toFinset, by rw [f.coe_toFinset]; rfl⟩
+   · rintro _ ⟨⟨n,x⟩, ⟨hx, hn⟩, rfl⟩
+     obtain ⟨c, h⟩ := (hb n x hx).liquid
+     obtain ⟨s, fs, g⟩ := cash (δ:=δ) (c:=c) hn h
+@@ -135,7 +137,7 @@ theorem withdraw {M : Submonoid (GradedTensor K S)}
+       (∀ n x, (n,x) ∈ B → ∀ i, P.price i x ≤ n * b i) ∧
+       ∀ n x j, issues M n x j → 0 ≤ j → x ∈ Words B n := by
+   let w : GradedTensor K S →* _ := MonoidHom.snd _ _
+-  obtain ⟨s, hs⟩ := fg_cut w fg
++  obtain ⟨s, hs⟩ := Submonoid.isMulFG_iff.mp (fg_cut w fg)
+   let B : Alpha K S := (fun t => (toAdd t.1.1, t.1.2)) '' (s : Set (GradedTensor K S))
+   have good (t) (ht : t ∈ (s : Set (GradedTensor K S))) :
+       t ∈ P.bank b ∧ 0 ≤ toAdd t.2 := by
+diff --git a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+index f12c54d..61c4189 100644
+--- a/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
++++ b/OAI/NumberTheory/Transcendence/Shared/Batcher.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95. Use associativity and cancellation for natural numbers.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import Mathlib.Data.Fin.Tuple.Basic
+@@ -410,12 +412,12 @@ section Routing
+ def partner (j x : ℕ) : ℕ := x ^^^ 2 ^ j
+
+ @[simp] theorem partner_partner (j x : ℕ) : partner j (partner j x) = x :=
+-  Nat.xor_xor_cancel_right x (2 ^ j)
++  by simp [partner, Nat.xor_assoc]
+
+ theorem partner_ne (j x : ℕ) : partner j x ≠ x := by
+   intro heq
+   have h := congrArg (fun y ↦ x ^^^ y) heq
+-  simp [partner] at h
++  simp [partner, ← Nat.xor_assoc] at h
+
+ /-- A comparator partner is a valid position in the same power-of-two array. -/
+ theorem partner_lt {b j x : ℕ} (hx : x < 2 ^ b) (hj : j < b) : partner j x < 2 ^ b :=
+diff --git a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+index 544cfab..113366e 100644
+--- a/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
++++ b/OAI/NumberTheory/Transcendence/Tensor/Diagonal/HostCargo.lean
+@@ -1,9 +1,12 @@
++-- Adapted from openai/math d8a83e95. Update the lexicographic order import and import finite maxima.
++-- See verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
+ public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
+-public import Mathlib.Data.Prod.Lex
++public import Mathlib.Order.Prod.Lex.Basic
+ import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
++import Mathlib.Data.Finset.Max
+
+ /-!
+ # Distributed cargo check
+diff --git a/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBoundOfObstruction.lean b/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBoundOfObstruction.lean
+index 8823bea..3713597 100644
+--- a/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBoundOfObstruction.lean
++++ b/OAI/NumberTheory/Vojta/Unbounded/LinearForms/UniformBoundOfObstruction.lean
+@@ -1,3 +1,5 @@
++-- Adapted from openai/math d8a83e95. The original card bound implies the enlarged bound
++-- because the row type is nonempty. See verification/upstream/LICENSE-math.
+ module
+
+ public import OAI.NumberTheory.Vojta.Unbounded.LinearForms.JetCount.SharedFactors
+@@ -148,7 +150,10 @@ private theorem bound (hT₀ : 0 < T₀) (hρ : 0 < ρ) (hle : ρ ≤ 1)
+     Alt := β
+     first := base
+     another := exists_ne _
+-    halt := halt
++    halt := by
++      letI : Nonempty (F.Row T J) := ⟨⟨base, 0⟩⟩
++      exact halt.trans (le_mul_of_one_le_right ((Nat.cast_nonneg _).trans halt)
++        (by exact_mod_cast (Fintype.card_pos (α := F.Row T J))))
+     h i := T * H i
+     h_pos := Th
+     h_sep i j hij := by

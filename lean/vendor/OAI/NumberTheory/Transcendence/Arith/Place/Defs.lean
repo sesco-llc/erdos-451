@@ -1,3 +1,5 @@
+-- Adapted from openai/math d8a83e95 for the Mathlib 4.35 finite-generation API.
+-- See verification/upstream/LICENSE-math.
 module
 
 public import Mathlib.Topology.Algebra.Group.Units
@@ -83,11 +85,11 @@ def f : ℕ := v.asIdeal.inertiaDeg ℤ
 def deg : ℕ := v.e * v.f
 
 lemma e_pos : 0 < v.e := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+  let : AddMonoid.FG (𝓞 K) := inferInstanceAs (AddGroup.FG (𝓞 K))
   exact Ideal.ramificationIdx_pos ..
 
 lemma f_pos : 0 < v.f := by
-  let : AddMonoid.FG (𝓞 K) := AddMonoid.fg_of_addGroup_fg
+  let : AddMonoid.FG (𝓞 K) := inferInstanceAs (AddGroup.FG (𝓞 K))
   exact Ideal.inertiaDeg_pos ..
 
 lemma deg_pos : 0 < v.deg := Nat.mul_pos v.e_pos v.f_pos

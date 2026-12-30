@@ -1,0 +1,22 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Erdos451.exists_admissible",
+    "Erdos451.erdos_451.upper_bound",
+    "Erdos451.erdos_451.existence",
+    "Erdos451.erdos_451.log_least",
+    "Erdos451.erdos_451.explicit",
+    "Erdos451.erdos_451.relative_rate",
+    "Erdos451.erdos_451.rate_zero",
+    "Erdos451.erdos_451.quantitative",
+    "Erdos451.original_iff",
+    "Erdos451.original_minimum",
+    "Erdos451.original_upper_bound"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}

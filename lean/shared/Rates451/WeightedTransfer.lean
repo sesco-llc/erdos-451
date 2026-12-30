@@ -1,4 +1,8 @@
-import Rates451.Weighted
+module
+
+public import Rates451.Weighted
+
+@[expose] public section
 
 /-!
 # Transfer from the weighted count to the logarithm of the minimum

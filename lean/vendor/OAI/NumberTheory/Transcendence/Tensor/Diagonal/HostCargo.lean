@@ -1,9 +1,12 @@
+-- Adapted from openai/math d8a83e95. Update the lexicographic order import and import finite maxima.
+-- See verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.HostNetwork
 public import OAI.NumberTheory.Transcendence.Tensor.Diagonal.DSLArithmetic
-public import Mathlib.Data.Prod.Lex
+public import Mathlib.Order.Prod.Lex.Basic
 import OAI.NumberTheory.Transcendence.Tensor.Diagonal.Bound
+import Mathlib.Data.Finset.Max
 
 /-!
 # Distributed cargo check

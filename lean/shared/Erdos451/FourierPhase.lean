@@ -1,15 +1,19 @@
-import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Analysis.Complex.Exponential
-import Mathlib.Algebra.Field.GeomSum
-import Mathlib.Algebra.BigOperators.Field
-import Mathlib.Tactic.FieldSimp
-import Mathlib.Tactic.NormNum
-import Mathlib.Tactic.LinearCombination
-import Mathlib.Tactic.Positivity
-import Mathlib.Tactic.GCongr
-import Mathlib.Tactic.Linarith
-import Mathlib.Tactic.Ring
+module
+
+public import Mathlib.Analysis.SpecialFunctions.Trigonometric.Bounds
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Analysis.Complex.Exponential
+public import Mathlib.Algebra.Field.GeomSum
+public import Mathlib.Algebra.BigOperators.Field
+public import Mathlib.Tactic.FieldSimp
+public import Mathlib.Tactic.NormNum
+public import Mathlib.Tactic.LinearCombination
+public import Mathlib.Tactic.Positivity
+public import Mathlib.Tactic.GCongr
+public import Mathlib.Tactic.Linarith
+public import Mathlib.Tactic.Ring
+
+@[expose] public section
 
 /-!
 # Characters and a geometric sum on a centered interval
@@ -212,7 +216,7 @@ theorem centered_lower {t : ℝ} (hu : |t| ≤ 1/2) :
     4*|t| ≤ ‖phase t-1‖ := by
   have h := phase_lower_half (abs_nonneg _) hu
   rcases le_total 0 t with hp|hp
-  · rwa [abs_of_nonneg hp] at *
+  · simpa only [abs_of_nonneg hp] using h
   · rw [abs_of_nonpos hp,phase_neg] at h
     rwa [abs_of_nonpos hp,← Complex.norm_conj (phase t-1),map_sub,map_one]
 

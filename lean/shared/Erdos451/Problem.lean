@@ -14,13 +14,17 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -/
 -- Adapted from FormalConjectures/ErdosProblems/451.lean at 645714704043bd505251d91ef40daa5b544821a5.
--- Only the elementary prefix is used. Imports and attributes target Mathlib v4.34.1.
-import Mathlib.Data.Nat.Prime.Basic
-import Mathlib.Algebra.BigOperators.Ring.Finset
-import Mathlib.Algebra.BigOperators.Associated
-import Mathlib.Order.Interval.Finset.Nat
-import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
-import Mathlib.Tactic.Linarith
+-- Only the elementary prefix is used. Imports and attributes target Mathlib v4.35.0.
+module
+
+public import Mathlib.Data.Nat.Prime.Basic
+public import Mathlib.Algebra.BigOperators.Ring.Finset
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Order.Interval.Finset.Nat
+public import Mathlib.Algebra.Order.BigOperators.GroupWithZero.Finset
+public import Mathlib.Tactic.Linarith
+
+@[expose] public section
 
 namespace Erdos451
 

@@ -1,4 +1,8 @@
-import Rates451.WindowMass
+module
+
+public import Rates451.WindowMass
+
+@[expose] public section
 
 /-!
 # A lower bound for the logarithm of the modulus in the active range

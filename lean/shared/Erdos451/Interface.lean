@@ -1,7 +1,11 @@
-import Mathlib.Algebra.MvPolynomial.CommRing
-import Mathlib.Analysis.SpecialFunctions.Pow.Real
-import Mathlib.Data.Int.ModEq
-import Mathlib.Data.Nat.PrimeFin
+module
+
+public import Mathlib.Algebra.MvPolynomial.CommRing
+public import Mathlib.Analysis.SpecialFunctions.Pow.Real
+public import Mathlib.Data.Int.ModEq
+public import Mathlib.Data.Nat.PrimeFin
+
+@[expose] public section
 
 /-!
 # The intermediate estimates for short prime avoidance

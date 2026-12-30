@@ -1,3 +1,5 @@
+-- Adapted from openai/math d8a83e95 for the Mathlib 4.35 submonoid API.
+-- See verification/upstream/LICENSE-math.
 module
 
 public import Mathlib.GroupTheory.Finiteness
@@ -28,7 +30,7 @@ def cut (w : M →* Multiplicative ℤ) (P : Submonoid M) : Submonoid M where
 /-- Gordan's lemma, here with a single inequality. -/
 theorem fg_cut (w : M →* Multiplicative ℤ) {P : Submonoid M} (hP : P.FG) :
     (cut w P).FG := by
-  obtain ⟨s, rfl⟩ := hP
+  obtain ⟨s, rfl⟩ := Submonoid.isMulFG_iff.mp hP
   -- Use multiplicity vectors on s plus a slot for leftover weight.
   let G := Multiplicative (Option s → ℕ)
   have : WellQuasiOrderedLE G := inferInstanceAs (WellQuasiOrderedLE (Option s → ℕ))

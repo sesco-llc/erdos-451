@@ -1,3 +1,5 @@
+-- Modified from openai/math d8a83e95 for the larger alternative set in the one-target argument.
+-- See verification/upstream/adaptations.patch and verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.ABC.Scale
@@ -46,7 +48,7 @@ structure LooseProbeData (K : Type) [Field K] [NumberField K] (σ : Scale)
   /-- Distinguished probe number 1. -/
   first : Alt
   another : ∃ l : Alt, l ≠ first
-  halt : Fintype.card Alt ≤ σ.S
+  halt : Fintype.card Alt ≤ σ.S * Fintype.card Row
   /-- Scaled heights (`T * H i` in the construction). -/
   h : Label → ℝ
   h_pos : ∀ i, 0 < h i

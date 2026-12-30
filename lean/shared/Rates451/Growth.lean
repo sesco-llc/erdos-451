@@ -1,5 +1,9 @@
-import Rates451.Costs
-import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+module
+
+public import Rates451.Costs
+public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+@[expose] public section
 
 /-!
 # Uniform thresholds up to twice the logarithm

@@ -5,9 +5,14 @@ Authors: Patrick Stevens, Bolton Bailey
 The estimate for the small factors is adapted from Mathlib.NumberTheory.Bertrand.
 Here we keep the contribution from the entire open prime interval.
 -/
-import Rates451.Growth
-import Mathlib.NumberTheory.Bertrand
-import Mathlib.Analysis.Complex.ExponentialBounds
+module
+
+public import Rates451.Growth
+public import Mathlib.NumberTheory.Bertrand
+public import Mathlib.Analysis.Complex.ExponentialBounds
+import Mathlib.NumberTheory.Primorial
+
+@[expose] public section
 
 noncomputable section
 namespace Erdos451.Rates

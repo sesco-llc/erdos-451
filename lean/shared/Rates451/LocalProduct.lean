@@ -1,4 +1,8 @@
-import Rates451.Shape
+module
+
+public import Rates451.Shape
+
+@[expose] public section
 
 /-!
 # Tests with different widths at different primes

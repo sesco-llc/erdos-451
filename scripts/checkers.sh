@@ -18,8 +18,8 @@ fetch_source() {
     git -C "$name" checkout -q --detach FETCH_HEAD
     test "$(git -C "$name" rev-parse HEAD)" = "$revision"
 }
-fetch_source lean4export 076e8e57707e813375e8f9da8bf989799ace9680 https://github.com/leanprover/lean4export.git
-fetch_source comparator d03acab154d269c06e60e4de7e4cc85deebff94b https://github.com/leanprover/comparator.git
+fetch_source lean4export 5a9a355dc6c5fd82b69058d433e2ae2e8dfbf8fe https://github.com/leanprover/lean4export.git
+fetch_source comparator e3dcf3083fc53d44b27a4431fabf7d43181583f5 https://github.com/leanprover/comparator.git
 fetch_source nanoda_lib 7aa17cf6d5aca6a298db935f5a317076db2d1e25 https://github.com/ammkrn/nanoda_lib.git
 
 # Compare two already-built NDJSON exports, using Comparator's verifyMatch.

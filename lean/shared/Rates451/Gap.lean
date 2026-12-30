@@ -1,4 +1,8 @@
-import Rates451.Bill
+module
+
+public import Rates451.Bill
+
+@[expose] public section
 
 /-!
 # The saving with local Fourier tests

@@ -1,9 +1,14 @@
-import Erdos451.FourierLocal
-import Erdos451.Interface
-import Mathlib.Data.Fintype.Powerset
-import Mathlib.Data.Fintype.Card
-import Mathlib.Data.Fintype.Sigma
-import Mathlib.Data.Nat.GCD.BigOperators
+module
+
+public import Erdos451.FourierLocal
+public import Erdos451.Interface
+public import Mathlib.Algebra.BigOperators.Associated
+public import Mathlib.Data.Fintype.Powerset
+public import Mathlib.Data.Fintype.Card
+public import Mathlib.Data.Fintype.Sigma
+public import Mathlib.Data.Nat.GCD.BigOperators
+
+@[expose] public section
 
 /-!
 # Label words and their simultaneous frequencies

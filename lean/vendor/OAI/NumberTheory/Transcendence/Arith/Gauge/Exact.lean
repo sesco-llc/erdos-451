@@ -1,8 +1,11 @@
+-- Adapted from openai/math d8a83e95. Import the kernel dimension lemma explicitly.
+-- See verification/upstream/LICENSE-math.
 module
 
 public import OAI.NumberTheory.Transcendence.Arith.Gauge.Det
 public import OAI.NumberTheory.Transcendence.Arith.Gauge.Operations
 public import Mathlib.Algebra.Exact.Basic
+import Mathlib.LinearAlgebra.FiniteDimensional.Lemmas
 
 /-!
 # Cost and exact sequences

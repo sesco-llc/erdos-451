@@ -1,4 +1,8 @@
-import Rates451.Setup
+module
+
+public import Rates451.Setup
+
+@[expose] public section
 
 /-!
 # A square root moment for a single Fourier label

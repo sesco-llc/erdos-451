@@ -1,4 +1,8 @@
-import Rates451.Setup
+module
+
+public import Rates451.Setup
+
+@[expose] public section
 
 /-!
 # Costs of the prime window and the search interval
