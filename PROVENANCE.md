@@ -20,7 +20,9 @@ The 782 Lean files form the import closures of the two #451 proofs and their aud
 
 OpenAI Codex was instrumental in constructing our proof of the subexponential upper bound for Erdős problem #451 and formalizing it in Lean.
 
-## Third-party licenses
+## License
+
+The original Lean sources, verification tools and documentation in this repository are distributed under the [Apache License, Version 2.0](LICENSE). Third-party material retains its original copyright and license notices.
 
 The Apache 2.0 license texts for [OpenAI](verification/upstream/LICENSE-math), [Google DeepMind Formal Conjectures](verification/upstream/LICENSE-Formal-Conjectures) and [Mathlib](verification/upstream/LICENSE-mathlib) accompany the corresponding sources. The unmodified modules in [lean/vendor/OAI](lean/vendor/OAI) retain upstream references to `LICENSE`, distributed here as [verification/upstream/LICENSE-math](verification/upstream/LICENSE-math).
 
