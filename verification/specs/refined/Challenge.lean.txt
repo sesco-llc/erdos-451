@@ -1,0 +1,22 @@
+-- Local comparison only. No proof imports these statements.
+import Erdos451.Problem
+import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
+
+namespace Erdos451
+open Real Filter Asymptotics
+
+theorem erdos_451.explicit {k : ℕ} (hk : 3 ≤ k) (hx : 4 * 10^9 ≤ log (log (log (k:ℝ)))) :
+    log (least k) ≤ 9*10^8*k/log (log (log (k:ℝ))) := by sorry
+
+theorem erdos_451.relative_rate :
+    (fun k : ℕ => log (least k) / k) =O[atTop]
+      (fun k : ℕ => 1 / log (log (log (k:ℝ)))) := by sorry
+
+theorem erdos_451.rate_zero :
+    Tendsto (fun k : ℕ => 1 / log (log (log (k:ℝ)))) atTop (nhds 0) := by sorry
+
+theorem erdos_451.quantitative :
+    (fun k : ℕ => log (least k)) =O[atTop]
+      (fun k : ℕ => (k:ℝ) / log (log (log (k:ℝ)))) := by sorry
+
+end Erdos451

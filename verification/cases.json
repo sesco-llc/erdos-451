@@ -1,0 +1,30 @@
+{
+  "base": {
+    "project": "base",
+    "module": "Erdos451",
+    "targets": [
+      "Erdos451.erdos_451.upper_bound"
+    ]
+  },
+  "original": {
+    "project": "base",
+    "module": "AuditOriginal",
+    "targets": [
+      "Erdos451.original_iff",
+      "Erdos451.original_minimum",
+      "Erdos451.original_upper_bound",
+      "Erdos451.erdos_451.existence",
+      "Erdos451.erdos_451.log_least"
+    ]
+  },
+  "refined": {
+    "project": "refined",
+    "module": "Rates451.Main",
+    "targets": [
+      "Erdos451.erdos_451.explicit",
+      "Erdos451.erdos_451.relative_rate",
+      "Erdos451.erdos_451.rate_zero",
+      "Erdos451.erdos_451.quantitative"
+    ]
+  }
+}

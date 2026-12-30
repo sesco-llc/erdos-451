@@ -1,0 +1,16 @@
+module	declaration	axioms
+Refined.Audit	Erdos451.erdos_451.explicit	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.erdos_451.relative_rate	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.erdos_451.rate_zero	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.erdos_451.quantitative	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Weighted.first_levels	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Weighted.depth_bound	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Weighted.moment_total	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Weighted.weight_bound	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Weighted.discard	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Harmonic.log_floor	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Schedule.saving	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.contact_order	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.weighted_bound	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Harmonic.fits	propext,Classical.choice,Quot.sound
+Refined.Audit	Erdos451.Rates.Ceiling.arithmetic	propext,Classical.choice,Quot.sound

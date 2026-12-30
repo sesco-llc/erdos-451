@@ -1,0 +1,38 @@
+{
+  "base": {
+    "case": "base",
+    "nanoda": 105183,
+    "comparator": true,
+    "sha256": {
+      "challenge.ndjson": "c1da868aa5990ec759f5e17fdee2d4a637d5b062ef050858446fbbe04f0d0149",
+      "solution.ndjson": "d59eac92e062be0ed411c2cbc87d81362415fc7e59905d7c63307e5da105b0d5"
+    },
+    "comparator_output": [
+      "Running Lean default kernel on solution.",
+      "Lean default kernel accepts the solution",
+      "Comparator verified the statement, axioms and Lean kernel replay."
+    ]
+  },
+  "original": {
+    "case": "original",
+    "nanoda": 105197,
+    "comparator": false,
+    "sha256": {
+      "solution.ndjson": "68738447ebc6831a5c881c7dbdfe3cb2d6998e9404dca53197c9a9ea32090c28"
+    }
+  },
+  "refined": {
+    "case": "refined",
+    "nanoda": 104504,
+    "comparator": true,
+    "sha256": {
+      "challenge.ndjson": "d399ea58423e9e3bd0c8aeb41a7cdc96a838293722f92f7966d70579b25e50e7",
+      "solution.ndjson": "5e2756cd3934d205935531cbca4d2c6e654a11522ade30bcefd00d4334cc4666"
+    },
+    "comparator_output": [
+      "Running Lean default kernel on solution.",
+      "Lean default kernel accepts the solution",
+      "Comparator verified the statement, axioms and Lean kernel replay."
+    ]
+  }
+}

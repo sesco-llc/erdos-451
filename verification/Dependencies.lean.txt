@@ -1,0 +1,22 @@
+-- Post-build query on the checked environment, separate from all proof sources.
+open Lean
+
+run_cmd do
+  let env ← getEnv
+  let mut todo : List Name := [TARGET_NAMES]
+  let mut known : NameSet := {}
+  let mut used : NameSet := {}
+  repeat
+    let c :: cs := todo | break
+    todo := cs
+    if known.contains c then continue
+    known := known.insert c
+    let some idx := env.getModuleIdxFor? c | continue
+    let m := env.header.moduleNames[idx]!
+    unless LOCAL_MODULE do continue
+    used := used.insert m
+    let some d := env.checked.get.find? c | throwError "Missing declaration {c}"
+    todo := d.getUsedConstantsAsSet.toList ++ todo
+  for n in ([UPSTREAM_NAMES] : List Name) do
+    unless known.contains n do throwError "Expected dependency {n} was not used"
+  for m in used do IO.println s!"Used module {m}"

@@ -1,0 +1,62 @@
+name: Lean verification
+on:
+  workflow_dispatch:
+    inputs:
+      project:
+        description: Select one isolated Lean graph
+        type: choice
+        required: true
+        options: [base, refined]
+      independent:
+        description: Also build external checkers and replay exports
+        type: boolean
+        default: false
+permissions:
+  contents: read
+concurrency:
+  group: lean-verification
+  cancel-in-progress: false
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 340
+    env:
+      PROJECT: ${{ inputs.project }}
+      LEAN_NUM_THREADS: '2'
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6.1.0
+        with:
+          persist-credentials: false
+      - name: Check inputs
+        run: python3 -B scripts/check.py
+      - name: Install pinned Elan
+        run: |
+          cd "$RUNNER_TEMP"
+          curl -fLsS --retry 3 -o elan.tar.gz https://github.com/leanprover/elan/releases/download/v4.5.0/elan-x86_64-unknown-linux-gnu.tar.gz
+          echo '797beeb1244d07a6887942f85b32b5c03339c5a69adbb24ffa6ca747eb6bd5e4  elan.tar.gz' | sha256sum --check
+          tar -xzf elan.tar.gz
+          ./elan-init -y --default-toolchain none --no-modify-path
+          echo "$HOME/.elan/bin" >> "$GITHUB_PATH"
+      - name: Prepare dependencies
+        run: |
+          elan toolchain install "$(cat lean/lean-toolchain)"
+          python3 -B scripts/cache.py --projects "$PROJECT"
+          df -h .
+      - name: Compile Lean with warnings as errors
+        run: python3 -B scripts/build.py build/proofs --jobs 1 --projects "$PROJECT"
+      - name: Check axioms and public types
+        run: |
+          python3 -B scripts/audit.py build/proofs build/reports --projects "$PROJECT"
+          cat "build/reports/$PROJECT.txt"
+          diff -u "verification/reports/$PROJECT.txt" "build/reports/$PROJECT.txt"
+          diff -u "verification/reports/$PROJECT.tsv" "build/reports/$PROJECT.tsv"
+      - name: Independent checking
+        if: inputs.independent
+        run: |
+          bash scripts/checkers.sh build/tools
+          case "$PROJECT" in
+            base) cases=(base original) ;;
+            refined) cases=(refined) ;;
+            *) exit 2 ;;
+          esac
+          python3 -B scripts/external.py build/tools build/proofs build/external --cases "${cases[@]}"

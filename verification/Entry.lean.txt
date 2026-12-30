@@ -1,0 +1,18 @@
+-- Adapter for Comparator's original verifyMatch on local exports.
+def main (args : List String) : IO Unit := do
+  let content ← IO.FS.readFile "config.json"
+  let cfg : Comparator.Config ← IO.ofExcept <| Lean.FromJson.fromJson? <|
+    ← IO.ofExcept <| Lean.Json.parse content
+  match args with
+  | ["targets"] =>
+    Comparator.M.run (do
+      let ts := (← Comparator.builtinTargets) ++ (← Comparator.getTheoremNames)
+        ++ (← Comparator.getLegalAxioms) ++ (← Comparator.primitiveTargets)
+        ++ (← Comparator.getDefinitionNames)
+      for t in ts do IO.println t) cfg
+  | [c, s] =>
+    let challenge ← IO.FS.readFile c
+    let solution ← IO.FS.readFile s
+    Comparator.M.run (Comparator.verifyMatch challenge solution) cfg
+    IO.println "Comparator verified the statement, axioms and Lean kernel replay."
+  | _ => throw <| .userError "Expected either targets or two export paths."
